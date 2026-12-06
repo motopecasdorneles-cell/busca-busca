@@ -1,5 +1,13 @@
 [
   {
+    "sku": "CPY-SABAH-100",
+    "category": "Perfumes Femininos",
+    "imgUrl": "",
+    "store": "Compras Paraguai",
+    "name": "Perfume Al Wataniah Sabah Al Ward Eau de Parfum Feminino 100ml",
+    "priceUsd": 11.80
+  },
+  {
     "sku": "MEGA-ASAD-100",
     "category": "Perfumes Masculinos",
     "imgUrl": "",
@@ -38,14 +46,6 @@
     "store": "Mega Eletrônicos",
     "name": "Perfume Armaf Club de Nuit Intense Man EDT 105ml",
     "priceUsd": 32.00
-  },
-  {
-    "sku": "MEGA-SABAH-100",
-    "category": "Perfumes Femininos",
-    "imgUrl": "",
-    "store": "Mega Eletrônicos",
-    "name": "Perfume Al Wataniah Sabah Al Ward EDP Feminino 100ml",
-    "priceUsd": 21.00
   },
   {
     "sku": "MEGA-212VIP-100",
