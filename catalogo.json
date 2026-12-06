@@ -1,56 +1,74 @@
 [
   {
-    "sku": "71208",
-    "category": "Smartphones",
+    "sku": "MEGA-ASAD-100",
+    "category": "Perfumes Masculinos",
     "imgUrl": "",
-    "store": "Compras Paraguai",
-    "name": "Apple iPhone 18 Pro Max 1TB",
-    "priceUsd": 2049.99,
-    "sourceUrl": "https://www.comprasparaguai.com.br/"
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Lattafa Asad EDP Masculino 100ml",
+    "priceUsd": 22.00,
+    "sourceUrl": "https://megaeletronicos.com/"
   },
   {
-    "sku": "71155",
-    "category": "Smartphones",
+    "sku": "MEGA-KHAMRAH-100",
+    "category": "Perfumes Árabes",
     "imgUrl": "",
-    "store": "Compras Paraguai",
-    "name": "Apple iPhone 18 Pro Max 512GB",
-    "priceUsd": 1585.00,
-    "sourceUrl": "https://www.comprasparaguai.com.br/"
-  },
-  {
-    "sku": "1430868",
-    "category": "Smartphones",
-    "imgUrl": "",
-    "store": "Compras Paraguai",
-    "name": "Apple iPhone 18 Pro Max 256GB",
-    "priceUsd": 1375.00,
-    "sourceUrl": "https://www.comprasparaguai.com.br/"
-  },
-  {
-    "sku": "56615",
-    "category": "Games & VR",
-    "imgUrl": "",
-    "store": "Compras Paraguai",
-    "name": "Óculos Realidade Virtual Meta Quest 3S 128GB",
-    "priceUsd": 345.00,
-    "sourceUrl": "https://www.comprasparaguai.com.br/"
-  },
-  {
-    "sku": "1350562",
-    "category": "Informática & Energia",
-    "imgUrl": "",
-    "store": "Compras Paraguai",
-    "name": "Estação de Energia Portátil Oukitel P5000 Pro 3600W/5120Wh",
-    "priceUsd": 2344.00,
-    "sourceUrl": "https://www.comprasparaguai.com.br/"
-  },
-  {
-    "sku": "LAT-KHAMRAH",
-    "category": "Perfumes",
-    "imgUrl": "",
-    "store": "Compras Paraguai",
+    "store": "Mega Eletrônicos",
     "name": "Perfume Lattafa Khamrah EDP Unissex 100ml",
-    "priceUsd": 20.00,
-    "sourceUrl": "https://www.comprasparaguai.com.br/"
+    "priceUsd": 26.00,
+    "sourceUrl": "https://megaeletronicos.com/"
+  },
+  {
+    "sku": "MEGA-YARA-100",
+    "category": "Perfumes Femininos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Lattafa Yara Rosa EDP Feminino 100ml",
+    "priceUsd": 24.00,
+    "sourceUrl": "https://megaeletronicos.com/"
+  },
+  {
+    "sku": "MEGA-CDNIM-105",
+    "category": "Perfumes Masculinos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Armaf Club de Nuit Intense Man EDT 105ml",
+    "priceUsd": 32.00,
+    "sourceUrl": "https://megaeletronicos.com/"
+  },
+  {
+    "sku": "MEGA-212VIP-100",
+    "category": "Perfumes Importados",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Carolina Herrera 212 VIP Black EDP Masculino 100ml",
+    "priceUsd": 72.00,
+    "sourceUrl": "https://megaeletronicos.com/"
+  },
+  {
+    "sku": "MEGA-GOODGIRL-80",
+    "category": "Perfumes Femininos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Carolina Herrera Good Girl EDP Feminino 80ml",
+    "priceUsd": 85.00,
+    "sourceUrl": "https://megaeletronicos.com/"
+  },
+  {
+    "sku": "MEGA-SAUVAGE-100",
+    "category": "Perfumes Importados",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Dior Sauvage EDT Masculino 100ml",
+    "priceUsd": 108.00,
+    "sourceUrl": "https://megaeletronicos.com/"
+  },
+  {
+    "sku": "MEGA-INVICTUS-100",
+    "category": "Perfumes Masculinos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Paco Rabanne Invictus EDT Masculino 100ml",
+    "priceUsd": 68.00,
+    "sourceUrl": "https://megaeletronicos.com/"
   }
 ]
