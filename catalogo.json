@@ -24,12 +24,28 @@
     "priceUsd": 24.00
   },
   {
+    "sku": "MEGA-FAKHAR-100",
+    "category": "Perfumes Árabes",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Lattafa Fakhar Black EDP Masculino 100ml",
+    "priceUsd": 23.00
+  },
+  {
     "sku": "MEGA-CDNIM-105",
     "category": "Perfumes Masculinos",
     "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Armaf Club de Nuit Intense Man EDT 105ml",
     "priceUsd": 32.00
+  },
+  {
+    "sku": "MEGA-SABAH-100",
+    "category": "Perfumes Femininos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Al Wataniah Sabah Al Ward EDP Feminino 100ml",
+    "priceUsd": 21.00
   },
   {
     "sku": "MEGA-212VIP-100",
@@ -62,12 +78,21 @@
     "store": "Mega Eletrônicos",
     "name": "Perfume Paco Rabanne Invictus EDT Masculino 100ml",
     "priceUsd": 68.00
+  },
+  {
+    "sku": "MEGA-1MILLION-100",
+    "category": "Perfumes Masculinos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Paco Rabanne 1 Million EDT Masculino 100ml",
+    "priceUsd": 66.00
+  },
+  {
+    "sku": "MEGA-LAVIE-100",
+    "category": "Perfumes Femininos",
+    "imgUrl": "",
+    "store": "Mega Eletrônicos",
+    "name": "Perfume Lancôme La Vie Est Belle EDP Feminino 100ml",
+    "priceUsd": 89.00
   }
-]{
-  "sku": "MEGA-NOVO-01",
-  "category": "Perfumes Masculinos",
-  "imgUrl": "",
-  "store": "Mega Eletrônicos",
-  "name": "Nome do Novo Perfume 100ml",
-  "priceUsd": 35.00
-}
+]
