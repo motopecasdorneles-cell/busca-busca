@@ -2,97 +2,97 @@
   {
     "sku": "CPY-SABAH-100",
     "category": "Perfumes Femininos",
-    "imgUrl": "",
     "store": "Compras Paraguai",
     "name": "Perfume Al Wataniah Sabah Al Ward Eau de Parfum Feminino 100ml",
-    "priceUsd": 11.80
+    "priceUsd": 11.80,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-ASAD-100",
     "category": "Perfumes Masculinos",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Lattafa Asad EDP Masculino 100ml",
-    "priceUsd": 22.00
+    "priceUsd": 22.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-KHAMRAH-100",
     "category": "Perfumes Árabes",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Lattafa Khamrah EDP Unissex 100ml",
-    "priceUsd": 26.00
+    "priceUsd": 26.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-YARA-100",
     "category": "Perfumes Femininos",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Lattafa Yara Rosa EDP Feminino 100ml",
-    "priceUsd": 24.00
+    "priceUsd": 24.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-FAKHAR-100",
     "category": "Perfumes Árabes",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Lattafa Fakhar Black EDP Masculino 100ml",
-    "priceUsd": 23.00
+    "priceUsd": 23.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-CDNIM-105",
     "category": "Perfumes Masculinos",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Armaf Club de Nuit Intense Man EDT 105ml",
-    "priceUsd": 32.00
+    "priceUsd": 32.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-212VIP-100",
     "category": "Perfumes Importados",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Carolina Herrera 212 VIP Black EDP Masculino 100ml",
-    "priceUsd": 72.00
+    "priceUsd": 72.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   },
   {
     "sku": "MEGA-GOODGIRL-80",
     "category": "Perfumes Femininos",
-    "imgUrl": "",
     "store": "Mega Eletrônicos",
     "name": "Perfume Carolina Herrera Good Girl EDP Feminino 80ml",
-    "priceUsd": 85.00
-  },
-  {
-    "sku": "MEGA-SAUVAGE-100",
-    "category": "Perfumes Importados",
-    "imgUrl": "",
-    "store": "Mega Eletrônicos",
-    "name": "Perfume Dior Sauvage EDT Masculino 100ml",
-    "priceUsd": 108.00
-  },
-  {
-    "sku": "MEGA-INVICTUS-100",
-    "category": "Perfumes Masculinos",
-    "imgUrl": "",
-    "store": "Mega Eletrônicos",
-    "name": "Perfume Paco Rabanne Invictus EDT Masculino 100ml",
-    "priceUsd": 68.00
-  },
-  {
-    "sku": "MEGA-1MILLION-100",
-    "category": "Perfumes Masculinos",
-    "imgUrl": "",
-    "store": "Mega Eletrônicos",
-    "name": "Perfume Paco Rabanne 1 Million EDT Masculino 100ml",
-    "priceUsd": 66.00
-  },
-  {
-    "sku": "MEGA-LAVIE-100",
-    "category": "Perfumes Femininos",
-    "imgUrl": "",
-    "store": "Mega Eletrônicos",
-    "name": "Perfume Lancôme La Vie Est Belle EDP Feminino 100ml",
-    "priceUsd": 89.00
+    "priceUsd": 85.00,
+    "images": [
+      "",
+      "",
+      ""
+    ]
   }
 ]
