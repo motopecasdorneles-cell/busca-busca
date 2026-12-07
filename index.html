@@ -111,6 +111,8 @@
       font-weight: 700;
       font-size: 14px;
       box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+      display: inline-block;
+      text-align: center;
     }
 
     .config-bar {
@@ -1246,14 +1248,28 @@
       const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
       if (usd <= 0) return;
 
-      const totalBrl = usd * 1.25 * rate;
+      const store = document.getElementById("store").value.trim();
+      const product = document.getElementById("productName").value.trim();
+      const recipient = document.getElementById("recipientName").value.trim();
+      const phone = document.getElementById("recipientPhone").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const uf = document.getElementById("uf").value.trim().toUpperCase();
+
+      const totalUsd = usd * 1.25;
+      const totalBrl = totalUsd * rate;
       const id = "BBPY-" + Math.floor(100000 + Math.random() * 900000);
       const code = String(Math.floor(1000 + Math.random() * 9000));
       const order = {
         id,
         code,
-        product: document.getElementById("productName").value.trim(),
-        recipient: document.getElementById("recipientName").value.trim(),
+        store,
+        product,
+        usd,
+        totalUsd,
+        recipient,
+        phone,
+        city,
+        uf,
         totalBrl,
         netBrl: totalBrl * 0.99,
         delivered: false
@@ -1261,12 +1277,32 @@
       orders.unshift(order);
       document.getElementById("lookupId").value = id;
 
+      const wppText = [
+        `*NOVO PEDIDO — BUSCA BUSCA PY*`,
+        `Pedido: ${id}`,
+        `Loja: ${store}`,
+        `Produto: ${product}`,
+        `Valor base: ${fmtUsd(usd)}`,
+        `Total no Cofre (+25%): ${fmtUsd(totalUsd)} (${fmtBrl(totalBrl)})`,
+        `Recebedor: ${recipient}`,
+        `Telefone/Wpp: ${phone}`,
+        `Destino: ${city}/${uf}`,
+        `Código de 4 dígitos: ${code}`
+      ].join("\n");
+
+      const wppUrl = `https://wa.me/5545991573102?text=${encodeURIComponent(wppText)}`;
+
       document.getElementById("orderResult").innerHTML = `
         <div class="logged-box" style="margin-top:12px;">
           <strong>Pedido ${esc(id)} criado!</strong><br>
           Produto: ${esc(order.product)}<br>
           Valor no Cofre: <strong>${fmtBrl(totalBrl)}</strong><br>
           Código autenticador de 4 dígitos (entregar só após conferir): <strong style="font-size:18px;">${esc(code)}</strong>
+          <div style="margin-top:12px;">
+            <a class="btn-wpp" href="${esc(wppUrl)}" target="_blank" rel="noopener noreferrer">
+              Enviar Pedido no WhatsApp (45991573102)
+            </a>
+          </div>
         </div>
       `;
     }
