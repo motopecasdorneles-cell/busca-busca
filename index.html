@@ -570,15 +570,16 @@
     }
 
     try {
-      await fetch('https://formsubmit.co/ajax/expressoq10@gmail.com', {
+      await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          _subject: `Novo Pedido Busca Busca PY — ${pedidoId}`,
-          _template: 'table',
+          access_key: '1e1e07b3-6eee-48eb-a7e4-ebaee2aa81a7',
+          subject: `Novo Pedido Busca Busca PY — ${pedidoId}`,
+          from_name: 'Busca Busca PY',
           Pedido: pedidoId,
           Codigo_Seguranca: codigo4,
           Produto: novoPedido.produto,
