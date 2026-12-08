@@ -417,6 +417,7 @@
   const SUPABASE_KEY = 'sb_publishable_k9JdPQ7jYZXt_wdXCdbAMA_otC7G2gA';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  const WEB3FORMS_KEY = '1e1e07b3-6eee-48eb-a7e4-ebaee2aa81a7';
   const COTACAO_DOLAR = 5.85;
   let catalogoProdutos = [];
   let carrinho = JSON.parse(localStorage.getItem('bbpy_carrinho') || '[]');
@@ -480,7 +481,8 @@
     const totalUsd = carrinho.reduce((acc, i) => acc + (i.priceUsd * i.qtd), 0);
     const totalBrl = totalUsd * COTACAO_DOLAR;
 
-    document.getElementById('topo-qtd-carrinho').textContent = totalUnidades;
+    const topoEl = document.getElementById('topo-qtd-carrinho');
+    if (topoEl) topoEl.textContent = totalUnidades;
     document.getElementById('resumo-carrinho-totais').textContent =
       `Itens: ${totalUnidades} • Total: US$ ${totalUsd.toFixed(2)} (R$ ${totalBrl.toFixed(2).replace('.', ',')})`;
 
@@ -725,6 +727,42 @@
       return;
     }
 
+    let avisoEmail = 'Notificação por e-mail enviada.';
+    try {
+      const respMail = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Novo Pedido Busca Busca PY — ${pedidoId}`,
+          from_name: 'Busca Busca PY',
+          name: novoPedido.recebedor,
+          email: novoPedido.cliente_email,
+          message:
+            `Pedido: ${pedidoId}\n` +
+            `Código de segurança: ${codigo4}\n` +
+            `Lojas: ${lojasResumo}\n` +
+            `Itens:\n${novoPedido.produto}\n\n` +
+            `Total: US$ ${usd.toFixed(2)} (R$ ${brl.toFixed(2)})\n` +
+            `Recebedor: ${novoPedido.recebedor}\n` +
+            `E-mail cliente: ${novoPedido.cliente_email}\n` +
+            `WhatsApp: ${novoPedido.whatsapp}\n` +
+            `Destino: ${novoPedido.cidade}/${novoPedido.uf}`
+        })
+      });
+      const jsonMail = await respMail.json();
+      if (!jsonMail.success) {
+        avisoEmail = 'Aviso Web3Forms: ' + (jsonMail.message || 'falha no disparo.');
+        console.warn('Web3Forms retornou erro:', jsonMail);
+      }
+    } catch (mailErr) {
+      avisoEmail = 'Aviso: falha de rede ao disparar e-mail.';
+      console.warn('Erro de rede Web3Forms:', mailErr);
+    }
+
     ultimoResumoPedido =
       `Pedido: ${pedidoId}\n` +
       `Código de segurança: ${codigo4}\n` +
@@ -734,7 +772,7 @@
       `Destino: ${novoPedido.cidade}/${novoPedido.uf}`;
 
     document.getElementById('btn-copiar-resumo').style.display = 'block';
-    mostrarMsg('ped-msg', `Pedido ${pedidoId} registrado! Código de segurança: ${codigo4}. Você pode copiar o resumo ou gerenciar no painel admin.`, true);
+    mostrarMsg('ped-msg', `Pedido ${pedidoId} registrado! Código: ${codigo4}. (${avisoEmail})`, true);
 
     carrinho = [];
     salvarCarrinho();
