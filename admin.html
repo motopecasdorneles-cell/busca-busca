@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin — Busca Busca PY</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.3rem; }
+    header span { font-size: 0.82rem; opacity: 0.85; display: block; }
+    .header-btns { display: flex; gap: 10px; align-items: center; }
+    .btn-top {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+      text-decoration: none;
+    }
+
+    /* TELA DE LOGIN ADMIN */
+    #login-screen {
+      max-width: 380px; margin: 70px auto; background: #fff; padding: 26px; border-radius: 14px;
+      border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    #login-screen h2 { margin: 0 0 8px; color: var(--primary-dark); font-size: 1.2rem; }
+    #login-screen p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+    #login-screen input {
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 1rem; margin-bottom: 12px;
+    }
+    .btn-primary {
+      width: 100%; padding: 11px; background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    /* PAINEL PRINCIPAL */
+    #admin-panel { display: none; max-width: 1200px; margin: 22px auto 50px; padding: 0 16px; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px;
+    }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+
+    .toolbar {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 18px;
+    }
+    .toolbar-left { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+    .toolbar input, .toolbar select {
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem;
+    }
+    .toolbar input { min-width: 240px; flex: 1; max-width: 380px; }
+    .btn-refresh {
+      background: var(--primary); color: #fff; border: none; padding: 9px 16px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
+    }
+
+    .pedidos-lista { display: flex; flex-direction: column; gap: 12px; }
+    .pedido-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      display: grid; grid-template-columns: 1.6fr 1fr 1.1fr; gap: 16px; align-items: center;
+    }
+    @media (max-width: 860px) { .pedido-card { grid-template-columns: 1fr; } }
+
+    .ped-id { font-weight: 800; color: var(--primary-dark); font-size: 1rem; }
+    .ped-prod { font-weight: 700; font-size: 0.98rem; margin: 4px 0; }
+    .ped-meta { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem;
+      font-weight: 700; text-transform: uppercase; margin-left: 6px;
+    }
+    .st-pendente { background: #fef3c7; color: #92400e; }
+    .st-comprado { background: #dbeafe; color: #1e40af; }
+    .st-enviado { background: #e0e7ff; color: #3730a3; }
+    .st-entregue { background: #dcfce7; color: #166534; }
+    .st-cancelado { background: #fee2e2; color: #991b1b; }
+
+    .acoes-box { display: flex; flex-direction: column; gap: 8px; }
+    .acoes-box select {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+    }
+    .btn-whats {
+      background: #16a34a; color: #fff; border: none; padding: 9px 12px; border-radius: 8px;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn-whats:hover { background: #15803d; }
+    .btn-del {
+      background: #fff; color: #b91c1c; border: 1px solid #fecaca; padding: 7px 10px;
+      border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    }
+    .msg-feedback {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.9rem; display: none; z-index: 1000;
+    }
+  </style>
+</head><body>
+
+<header>
+  <div>
+    <h1>Busca Busca PY — Painel Administrativo</h1>
+    <span>Gestão de pedidos, status e atendimento via WhatsApp</span>
+  </div>
+  <div class="header-btns">
+    <a href="index.html" class="btn-top">Ver Loja</a>
+    <button class="btn-top" id="btn-sair-admin" style="display:none;" onclick="sairAdmin()">Sair</button>
+  </div>
+</header>
+
+<!-- TELA DE ACESSO -->
+<div id="login-screen">
+  <h2>Acesso Restrito</h2>
+  <p>Digite a senha de administrador para gerenciar os pedidos.</p>
+  <input type="password" id="admin-pass" placeholder="Senha do painel" onkeypress="if(event.key==='Enter') entrarAdmin()" />
+  <button class="btn-primary" onclick="entrarAdmin()">Entrar no Painel</button>
+  <p id="login-err" style="color:#b91c1c;font-size:0.85rem;margin-top:10px;display:none;">Senha incorreta.</p>
+</div>
+
+<!-- PAINEL DE PEDIDOS -->
+<div id="admin-panel">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total de Pedidos</div>
+      <div class="stat-val" id="stat-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pendentes</div>
+      <div class="stat-val" id="stat-pendentes" style="color:#b45309;">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Volume Total (USD)</div>
+      <div class="stat-val" id="stat-usd">US$ 0,00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Estimativa (BRL)</div>
+      <div class="stat-val" id="stat-brl" style="color:#0f766e;">R$ 0,00</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <input type="text" id="filtro-busca" placeholder="Buscar por código BBPY, cliente, produto, cidade..." oninput="renderizarPedidos()" />
+      <select id="filtro-status" onchange="renderizarPedidos()">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="comprado">Comprado no PY</option>
+        <option value="enviado">Enviado ao Brasil</option>
+        <option value="entregue">Entregue</option>
+        <option value="cancelado">Cancelado</option>
+      </select>
+    </div>
+    <button class="btn-refresh" onclick="carregarTodosPedidos()">↻ Atualizar Lista</button>
+  </div>
+
+  <div class="pedidos-lista" id="pedidos-lista">
+    <p style="color:var(--muted);">Carregando pedidos...</p>
+  </div>
+</div>
+
+<div class="msg-feedback" id="toast"></div>
+
+<script>
+  const SUPABASE_URL = 'https://rfncaooglcqolgiibtet.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_k9JdPQ7jYZXt_wdXCdbAMA_otC7G2gA';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ALTERE AQUI SE QUISER TROCAR A SENHA DO PAINEL ADMIN
+  const SENHA_ADMIN = 'bbpy2026';
+
+  let todosPedidos = [];
+
+  function mostrarToast(texto) {
+    const el = document.getElementById('toast');
+    el.textContent = texto;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 2600);
+  }
+
+  function entrarAdmin() {
+    const digitada = document.getElementById('admin-pass').value;
+    if (digitada === SENHA_ADMIN) {
+      sessionStorage.setItem('bbpy_admin_ok', '1');
+      iniciarPainel();
+    } else {
+      document.getElementById('login-err').style.display = 'block';
+    }
+  }
+
+  function sairAdmin() {
+    sessionStorage.removeItem('bbpy_admin_ok');
+    location.reload();
+  }
+
+  function iniciarPainel() {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    document.getElementById('btn-sair-admin').style.display = 'inline-block';
+    carregarTodosPedidos();
+  }
+
+  async function carregarTodosPedidos() {
+    const { data, error } = await db
+      .from('pedidos')
+      .select('*')
+      .order('criado_em', { ascending: false });
+
+    if (error) {
+      document.getElementById('pedidos-lista').innerHTML =
+        `<p style="color:#b91c1c;">Erro ao carregar pedidos: ${error.message}</p>`;
+      return;
+    }
+
+    todosPedidos = data || [];
+    atualizarResumo();
+    renderizarPedidos();
+  }
+
+  function atualizarResumo() {
+    const ativos = todosPedidos.filter(p => p.status !== 'cancelado');
+    const pendentes = todosPedidos.filter(p => p.status === 'pendente').length;
+    const totalUsd = ativos.reduce((acc, p) => acc + Number(p.valor_usd || 0), 0);
+    const totalBrl = ativos.reduce((acc, p) => acc + Number(p.valor_brl || 0), 0);
+
+    document.getElementById('stat-total').textContent = todosPedidos.length;
+    document.getElementById('stat-pendentes').textContent = pendentes;
+    document.getElementById('stat-usd').textContent = 'US$ ' + totalUsd.toFixed(2).replace('.', ',');
+    document.getElementById('stat-brl').textContent = 'R$ ' + totalBrl.toFixed(2).replace('.', ',');
+  }
+
+  function renderizarPedidos() {
+    const busca = document.getElementById('filtro-busca').value.toLowerCase().trim();
+    const st = document.getElementById('filtro-status').value;
+
+    const filtrados = todosPedidos.filter(p => {
+      const bateStatus = !st || p.status === st;
+      const texto = `${p.id} ${p.produto} ${p.loja} ${p.recebedor} ${p.cliente_email} ${p.cidade} ${p.uf}`.toLowerCase();
+      const bateBusca = !busca || texto.includes(busca);
+      return bateStatus && bateBusca;
+    });
+
+    const container = document.getElementById('pedidos-lista');
+    if (filtrados.length === 0) {
+      container.innerHTML = '<p style="color:var(--muted);">Nenhum pedido encontrado para este filtro.</p>';
+      return;
+    }
+
+    container.innerHTML = filtrados.map(p => {
+      const telLimpo = (p.whatsapp || '').replace(/\D/g, '');
+      const telWhats = telLimpo.startsWith('55') ? telLimpo : '55' + telLimpo;
+      const msgWhats = encodeURIComponent(
+        `Olá ${p.recebedor}! Aqui é da *Busca Busca PY*.\n` +
+        `Seu pedido *${p.id}* (${p.produto}) está com status: *${p.status.toUpperCase()}*.\n` +
+        `Código de segurança: *${p.codigo_4_digitos}*.`
+      );
+      const dataFmt = p.criado_em ? new Date(p.criado_em).toLocaleString('pt-BR') : '';
+
+      return `
+        <div class="pedido-card">
+          <div>
+            <div>
+              <span class="ped-id">${p.id}</span>
+              <span class="badge st-${p.status}">${p.status}</span>
+            </div>
+            <div class="ped-prod">${p.produto}</div>
+            <div class="ped-meta">
+              Loja: <strong>${p.loja || 'A definir'}</strong> • Valor: <strong>US$ ${Number(p.valor_usd).toFixed(2)}</strong> (R$ ${Number(p.valor_brl).toFixed(2)})<br/>
+              Código de segurança: <strong>${p.codigo_4_digitos}</strong> • Data: ${dataFmt}
+            </div>
+          </div>
+
+          <div class="ped-meta">
+            <strong>Cliente / Recebedor:</strong> ${p.recebedor}<br/>
+            <strong>E-mail:</strong> ${p.cliente_email}<br/>
+            <strong>WhatsApp:</strong> ${p.whatsapp}<br/>
+            <strong>Destino:</strong> ${p.cidade} / ${p.uf}
+          </div>
+
+          <div class="acoes-box">
+            <select onchange="alterarStatus('${p.id}', this.value)">
+              <option value="pendente" ${p.status === 'pendente' ? 'selected' : ''}>Status: Pendente</option>
+              <option value="comprado" ${p.status === 'comprado' ? 'selected' : ''}>Status: Comprado no PY</option>
+              <option value="enviado" ${p.status === 'enviado' ? 'selected' : ''}>Status: Enviado ao Brasil</option>
+              <option value="entregue" ${p.status === 'entregue' ? 'selected' : ''}>Status: Entregue</option>
+              <option value="cancelado" ${p.status === 'cancelado' ? 'selected' : ''}>Status: Cancelado</option>
+            </select>
+            <a class="btn-whats" href="https://wa.me/${telWhats}?text=${msgWhats}" target="_blank">Chamar no WhatsApp</a>
+            <button class="btn-del" onclick="excluirPedido('${p.id}')">Excluir pedido</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function alterarStatus(id, novoStatus) {
+    const { error } = await db
+      .from('pedidos')
+      .update({ status: novoStatus })
+      .eq('id', id);
+
+    if (error) {
+      mostrarToast('Erro ao atualizar: ' + error.message);
+      return;
+    }
+
+    const item = todosPedidos.find(p => p.id === id);
+    if (item) item.status = novoStatus;
+    atualizarResumo();
+    renderizarPedidos();
+    mostrarToast(`Pedido ${id} atualizado para ${novoStatus.toUpperCase()}!`);
+  }
+
+  async function excluirPedido(id) {
+    if (!confirm(`Tem certeza que deseja excluir o pedido ${id}?`)) return;
+    const { error } = await db.from('pedidos').delete().eq('id', id);
+    if (error) {
+      mostrarToast('Erro ao excluir: ' + error.message);
+      return;
+    }
+    todosPedidos = todosPedidos.filter(p => p.id !== id);
+    atualizarResumo();
+    renderizarPedidos();
+    mostrarToast(`Pedido ${id} removido.`);
+  }
+
+  if (sessionStorage.getItem('bbpy_admin_ok') === '1') {
+    iniciarPainel();
+  }
+</script>
+
+</body>
+</html>
