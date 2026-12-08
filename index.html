@@ -36,6 +36,10 @@
       padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
+    .btn-carrinho-topo {
+      background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
 
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
@@ -96,6 +100,31 @@
     }
     .btn-encomendar:hover { background: var(--primary-dark); }
 
+    .carrinho-box {
+      margin-top: 22px; background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .carrinho-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .qtd-controles { display: flex; align-items: center; gap: 6px; }
+    .btn-qtd {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: #f1f5f9; font-weight: 700; cursor: pointer;
+    }
+    .qtd-input {
+      width: 48px; text-align: center; padding: 4px; border: 1px solid var(--border); border-radius: 6px;
+    }
+    .btn-remover {
+      background: #fee2e2; color: #991b1b; border: none; padding: 6px 10px;
+      border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .carrinho-resumo {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin-top: 14px;
+    }
+
     .container {
       margin: 28px auto 46px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px;
     }
@@ -110,13 +139,19 @@
     }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
-    .card input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+    .card input, .card textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+    }
     .row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin: 10px 0; }
     .checkbox-row input { width: auto; }
     .btn {
       width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 8px;
       font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-secundario {
+      margin-top: 8px; width: 100%; padding: 10px; background: #0f172a; color: #fff;
+      border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
     }
     .status-msg { margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 0.9rem; display: none; }
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
@@ -178,6 +213,9 @@
     <span>Intermediação de compras no Paraguai com entrega em todo o Brasil</span>
   </div>
   <div class="header-actions" id="header-actions">
+    <button class="btn-carrinho-topo" onclick="document.getElementById('secao-carrinho').scrollIntoView({behavior:'smooth'})">
+      Carrinho (<span id="topo-qtd-carrinho">0</span>)
+    </button>
     <button class="btn-header-login" onclick="abrirModal('login')">Entrar</button>
     <button class="btn-header-cadastro" onclick="abrirModal('cadastro')">Cadastre-se aqui</button>
   </div>
@@ -188,10 +226,10 @@
     <div class="banner-card">
       <img src="banner-iphone.jpg" alt="Ofertas Busca Busca PY" onerror="this.style.display='none'" />
       <div class="banner-bar">
-        <p><strong>Direto do Paraguai para sua casa:</strong> Escolha na vitrine abaixo ou peça qualquer produto das lojas de Ciudad del Este.</p>
+        <p><strong>Direto do Paraguai para sua casa:</strong> Adicione vários itens ao carrinho ou informe um pedido avulso.</p>
         <div class="banner-bar-actions">
           <button class="btn-banner-cad" id="hero-cta-btn" onclick="abrirModal('cadastro')">Cadastre-se aqui</button>
-          <button class="btn-banner-ped" onclick="document.getElementById('secao-pedido').scrollIntoView({behavior:'smooth'})">Fazer Pedido Personalizado</button>
+          <button class="btn-banner-ped" onclick="document.getElementById('secao-carrinho').scrollIntoView({behavior:'smooth'})">Ver Carrinho</button>
         </div>
       </div>
     </div>
@@ -210,6 +248,24 @@
     <div class="grid-produtos" id="grid-produtos">
       <p style="color:var(--muted);">Carregando produtos da vitrine...</p>
     </div>
+
+    <div class="carrinho-box" id="secao-carrinho">
+      <h2 style="margin:0 0 10px;color:var(--primary-dark);">Meu Carrinho de Compras</h2>
+      <div id="lista-carrinho">
+        <p style="color:var(--muted);font-size:0.9rem;">Seu carrinho está vazio. Clique em <strong>Adicionar ao carrinho</strong> em qualquer produto acima para continuar adicionando itens.</p>
+      </div>
+      <div class="carrinho-resumo">
+        <div id="resumo-carrinho-totais" style="font-weight:700;color:var(--text);">Total: US$ 0,00 (R$ 0,00)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-header-login" style="color:var(--text);border-color:var(--border);" onclick="document.getElementById('grid-produtos').scrollIntoView({behavior:'smooth'})">
+            Continuar comprando
+          </button>
+          <button type="button" class="btn-encomendar" style="width:auto;padding:10px 18px;" onclick="document.getElementById('secao-pedido').scrollIntoView({behavior:'smooth'})">
+            Finalizar pedido
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="container" id="secao-pedido">
@@ -217,16 +273,12 @@
       <h2>Solicitar Compra no Paraguai</h2>
       <form id="form-pedido" onsubmit="criarPedido(event)">
         <div class="form-group">
-          <label>Loja no Paraguai (opcional)</label>
-          <input type="text" id="ped-loja" placeholder="Ex: Mega Eletrônicos, Cellshop, Nissei..." />
-        </div>
-        <div class="form-group">
-          <label>Produto / Modelo / SKU</label>
-          <input type="text" id="ped-produto" required placeholder="Selecione na vitrine ou digite o produto desejado" />
+          <label>Itens do Pedido / Loja / SKU (você pode ajustar ou adicionar observações)</label>
+          <textarea id="ped-produto" rows="4" required placeholder="Adicione itens no carrinho acima ou digite aqui o produto desejado e a quantidade"></textarea>
         </div>
         <div class="row">
           <div class="form-group">
-            <label>Valor Estimado (USD $)</label>
+            <label>Valor Total Estimado (USD $)</label>
             <input type="number" step="0.01" id="ped-usd" oninput="calcularBRL()" required placeholder="Ex: 26.00" />
           </div>
           <div class="form-group">
@@ -253,6 +305,9 @@
           </div>
         </div>
         <button type="submit" class="btn">Enviar Pedido</button>
+        <button type="button" class="btn-secundario" id="btn-copiar-resumo" style="display:none;" onclick="copiarUltimoResumo()">
+          Copiar resumo do último pedido
+        </button>
       </form>
       <div id="ped-msg" class="status-msg"></div>
     </div>
@@ -260,9 +315,9 @@
     <div class="card">
       <h2>Como Funciona</h2>
       <ul class="step-list">
-        <li><strong>1. Escolha na vitrine ou peça por link:</strong> Clique em <em>Encomendar</em> em qualquer item acima ou informe o produto de outra loja do Paraguai.</li>
-        <li><strong>2. Compra e conferência:</strong> Confirmamos estoque, realizamos a compra em Ciudad del Este e conferimos o produto.</li>
-        <li><strong>3. Entrega no Brasil:</strong> Enviamos para sua cidade com código de acompanhamento.</li>
+        <li><strong>1. Monte seu carrinho:</strong> Clique em <em>Adicionar ao carrinho</em> nos produtos que quiser, ajuste a quantidade e continue navegando pela vitrine.</li>
+        <li><strong>2. Compra e conferência:</strong> Confirmamos estoque, realizamos a compra em Ciudad del Este e conferimos cada unidade.</li>
+        <li><strong>3. Entrega no Brasil:</strong> Enviamos para sua cidade com código de acompanhamento e código de segurança.</li>
       </ul>
 
       <h2>Meus Pedidos</h2>
@@ -364,7 +419,110 @@
 
   const COTACAO_DOLAR = 5.85;
   let catalogoProdutos = [];
+  let carrinho = JSON.parse(localStorage.getItem('bbpy_carrinho') || '[]');
   let clienteAtual = JSON.parse(localStorage.getItem('bbpy_cliente') || 'null');
+  let ultimoResumoPedido = '';
+
+  function salvarCarrinho() {
+    localStorage.setItem('bbpy_carrinho', JSON.stringify(carrinho));
+    renderizarCarrinho();
+    sincronizarCarrinhoNoFormulario();
+  }
+
+  function adicionarAoCarrinho(sku) {
+    const prod = catalogoProdutos.find(p => p.sku === sku);
+    if (!prod) return;
+    const existente = carrinho.find(item => item.sku === sku);
+    if (existente) {
+      existente.qtd += 1;
+    } else {
+      carrinho.push({
+        sku: prod.sku,
+        name: prod.name,
+        store: prod.store || 'A definir',
+        priceUsd: Number(prod.priceUsd) || 0,
+        qtd: 1
+      });
+    }
+    salvarCarrinho();
+    mostrarMsg('ped-msg', `"${prod.name}" adicionado ao carrinho! Continue escolhendo ou finalize abaixo.`, true);
+  }
+
+  function alterarQuantidade(sku, delta) {
+    const item = carrinho.find(i => i.sku === sku);
+    if (!item) return;
+    item.qtd += delta;
+    if (item.qtd <= 0) {
+      carrinho = carrinho.filter(i => i.sku !== sku);
+    }
+    salvarCarrinho();
+  }
+
+  function definirQuantidade(sku, valor) {
+    const qtd = parseInt(valor, 10);
+    const item = carrinho.find(i => i.sku === sku);
+    if (!item) return;
+    if (isNaN(qtd) || qtd <= 0) {
+      carrinho = carrinho.filter(i => i.sku !== sku);
+    } else {
+      item.qtd = qtd;
+    }
+    salvarCarrinho();
+  }
+
+  function removerDoCarrinho(sku) {
+    carrinho = carrinho.filter(i => i.sku !== sku);
+    salvarCarrinho();
+  }
+
+  function renderizarCarrinho() {
+    const totalUnidades = carrinho.reduce((acc, i) => acc + i.qtd, 0);
+    const totalUsd = carrinho.reduce((acc, i) => acc + (i.priceUsd * i.qtd), 0);
+    const totalBrl = totalUsd * COTACAO_DOLAR;
+
+    document.getElementById('topo-qtd-carrinho').textContent = totalUnidades;
+    document.getElementById('resumo-carrinho-totais').textContent =
+      `Itens: ${totalUnidades} • Total: US$ ${totalUsd.toFixed(2)} (R$ ${totalBrl.toFixed(2).replace('.', ',')})`;
+
+    const lista = document.getElementById('lista-carrinho');
+    if (carrinho.length === 0) {
+      lista.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Seu carrinho está vazio. Clique em <strong>Adicionar ao carrinho</strong> em qualquer produto acima para continuar adicionando itens.</p>';
+      return;
+    }
+
+    lista.innerHTML = carrinho.map(item => {
+      const subUsd = (item.priceUsd * item.qtd).toFixed(2);
+      const subBrl = (item.priceUsd * item.qtd * COTACAO_DOLAR).toFixed(2).replace('.', ',');
+      return `
+        <div class="carrinho-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">
+              SKU: ${item.sku} • Loja: ${item.store} • Unitário: US$ ${item.priceUsd.toFixed(2)}
+            </div>
+          </div>
+          <div class="qtd-controles">
+            <button type="button" class="btn-qtd" onclick="alterarQuantidade('${item.sku}', -1)">-</button>
+            <input type="number" min="1" class="qtd-input" value="${item.qtd}" onchange="definirQuantidade('${item.sku}', this.value)" />
+            <button type="button" class="btn-qtd" onclick="alterarQuantidade('${item.sku}', 1)">+</button>
+            <span style="min-width:130px;text-align:right;font-weight:700;font-size:0.88rem;">
+              US$ ${subUsd} (R$ ${subBrl})
+            </span>
+            <button type="button" class="btn-remover" onclick="removerDoCarrinho('${item.sku}')">Remover</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function sincronizarCarrinhoNoFormulario() {
+    if (carrinho.length === 0) return;
+    const linhas = carrinho.map(i => `${i.qtd}x ${i.name} [SKU: ${i.sku} | ${i.store}] — US$ ${(i.priceUsd * i.qtd).toFixed(2)}`);
+    const totalUsd = carrinho.reduce((acc, i) => acc + (i.priceUsd * i.qtd), 0);
+    document.getElementById('ped-produto').value = linhas.join('\n');
+    document.getElementById('ped-usd').value = totalUsd.toFixed(2);
+    calcularBRL();
+  }
 
   async function carregarVitrine() {
     try {
@@ -406,7 +564,7 @@
               <div class="prod-usd">US$ ${Number(p.priceUsd).toFixed(2)}</div>
               <div class="prod-brl">Estimativa: R$ ${brl} • SKU: ${p.sku}</div>
             </div>
-            <button class="btn-encomendar" onclick="selecionarProdutoVitrine('${p.sku}')">Encomendar este item</button>
+            <button class="btn-encomendar" onclick="adicionarAoCarrinho('${p.sku}')">Adicionar ao carrinho</button>
           </div>
         </div>
       `;
@@ -422,16 +580,6 @@
       return bateCat && bateTexto;
     });
     renderizarVitrine(filtrados);
-  }
-
-  function selecionarProdutoVitrine(sku) {
-    const prod = catalogoProdutos.find(p => p.sku === sku);
-    if (!prod) return;
-    document.getElementById('ped-loja').value = prod.store || '';
-    document.getElementById('ped-produto').value = `${prod.name} (SKU: ${prod.sku})`;
-    document.getElementById('ped-usd').value = Number(prod.priceUsd).toFixed(2);
-    calcularBRL();
-    document.getElementById('secao-pedido').scrollIntoView({ behavior: 'smooth' });
   }
 
   function abrirModal(aba = 'cadastro') {
@@ -461,8 +609,12 @@
   function atualizarPainelUsuario() {
     const headerActions = document.getElementById('header-actions');
     const heroBtn = document.getElementById('hero-cta-btn');
+    const totalUnidades = carrinho.reduce((acc, i) => acc + i.qtd, 0);
+    const carrinhoBtnHtml = `<button class="btn-carrinho-topo" onclick="document.getElementById('secao-carrinho').scrollIntoView({behavior:'smooth'})">Carrinho (<span id="topo-qtd-carrinho">${totalUnidades}</span>)</button>`;
+
     if (clienteAtual) {
       headerActions.innerHTML = `
+        ${carrinhoBtnHtml}
         <span style="font-size:0.9rem;font-weight:600;">Olá, ${clienteAtual.nome.split(' ')[0]}</span>
         <button class="btn-header-login" onclick="sair()">Sair</button>
       `;
@@ -474,6 +626,7 @@
       carregarPedidos();
     } else {
       headerActions.innerHTML = `
+        ${carrinhoBtnHtml}
         <button class="btn-header-login" onclick="abrirModal('login')">Entrar</button>
         <button class="btn-header-cadastro" onclick="abrirModal('cadastro')">Cadastre-se aqui</button>
       `;
@@ -547,11 +700,14 @@
     const brl = Number((usd * COTACAO_DOLAR).toFixed(2));
     const codigo4 = Math.floor(1000 + Math.random() * 9000).toString();
     const pedidoId = 'BBPY-' + Date.now().toString().slice(-6);
+    const lojasResumo = carrinho.length > 0
+      ? [...new Set(carrinho.map(i => i.store))].join(', ')
+      : 'A definir';
 
     const novoPedido = {
       id: pedidoId,
       cliente_email: clienteAtual ? clienteAtual.email : 'visitante@buscabuscapy.com',
-      loja: document.getElementById('ped-loja').value.trim() || 'A definir',
+      loja: lojasResumo,
       produto: document.getElementById('ped-produto').value.trim(),
       valor_usd: usd,
       valor_brl: brl,
@@ -569,39 +725,29 @@
       return;
     }
 
-    try {
-      await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          access_key: '1e1e07b3-6eee-48eb-a7e4-ebaee2aa81a7',
-          subject: `Novo Pedido Busca Busca PY — ${pedidoId}`,
-          from_name: 'Busca Busca PY',
-          email: novoPedido.cliente_email,
-          Pedido: pedidoId,
-          Codigo_Seguranca: codigo4,
-          Produto: novoPedido.produto,
-          Loja: novoPedido.loja,
-          Valor_USD: `US$ ${usd.toFixed(2)}`,
-          Estimativa_BRL: `R$ ${brl.toFixed(2)}`,
-          Recebedor: novoPedido.recebedor,
-          Email_Cliente: novoPedido.cliente_email,
-          WhatsApp: novoPedido.whatsapp,
-          Destino: `${novoPedido.cidade} / ${novoPedido.uf}`
-        })
-      });
-    } catch (mailErr) {
-      console.warn('Aviso ao enviar cópia por e-mail:', mailErr);
-    }
+    ultimoResumoPedido =
+      `Pedido: ${pedidoId}\n` +
+      `Código de segurança: ${codigo4}\n` +
+      `Itens:\n${novoPedido.produto}\n` +
+      `Total: US$ ${usd.toFixed(2)} (R$ ${brl.toFixed(2)})\n` +
+      `Recebedor: ${novoPedido.recebedor} | WhatsApp: ${novoPedido.whatsapp}\n` +
+      `Destino: ${novoPedido.cidade}/${novoPedido.uf}`;
 
-    mostrarMsg('ped-msg', `Pedido ${pedidoId} registrado! Código de segurança: ${codigo4}.`, true);
+    document.getElementById('btn-copiar-resumo').style.display = 'block';
+    mostrarMsg('ped-msg', `Pedido ${pedidoId} registrado! Código de segurança: ${codigo4}. Você pode copiar o resumo ou gerenciar no painel admin.`, true);
+
+    carrinho = [];
+    salvarCarrinho();
     document.getElementById('ped-produto').value = '';
     document.getElementById('ped-usd').value = '';
     document.getElementById('ped-brl').value = '';
     if (clienteAtual) carregarPedidos();
+  }
+
+  function copiarUltimoResumo() {
+    if (!ultimoResumoPedido) return;
+    navigator.clipboard.writeText(ultimoResumoPedido);
+    mostrarMsg('ped-msg', 'Resumo do pedido copiado para a área de transferência.', true);
   }
 
   async function carregarPedidos() {
@@ -619,12 +765,12 @@
     container.innerHTML = data.map(p => `
       <div class="pedido-item">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>${p.id} — ${p.produto}</strong>
+          <strong>${p.id}</strong>
           <span class="badge">${p.status}</span>
         </div>
-        <div style="font-size:0.85rem;color:var(--muted);margin-top:4px;">
-          Loja: ${p.loja} • Valor: US$ ${p.valor_usd} (R$ ${p.valor_brl})<br/>
-          Entrega: ${p.cidade}/${p.uf} • Código retirada: <strong>${p.codigo_4_digitos}</strong>
+        <div style="font-size:0.85rem;color:var(--text);margin-top:6px;white-space:pre-line;">${p.produto}</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:6px;">
+          Valor: US$ ${p.valor_usd} (R$ ${p.valor_brl}) • Entrega: ${p.cidade}/${p.uf} • Código retirada: <strong>${p.codigo_4_digitos}</strong>
         </div>
       </div>
     `).join('');
@@ -655,7 +801,7 @@
     const p = pergunta.toLowerCase();
     let resposta = 'Posso ajudar com cotações de produtos no Paraguai, prazos de envio para o Brasil ou status do seu pedido.';
     if (p.includes('funciona') || p.includes('como')) {
-      resposta = 'Escolha um item da vitrine ou preencha o formulário de pedido. Nossa equipe compra no Paraguai, confere e envia para sua cidade no Brasil.';
+      resposta = 'Adicione vários produtos no carrinho, ajuste as quantidades e envie seu pedido. Nossa equipe compra no Paraguai, confere e envia para sua cidade no Brasil.';
     } else if (p.includes('prazo') || p.includes('entrega')) {
       resposta = 'O prazo médio após postagem no Brasil varia de 2 a 7 dias úteis conforme o seu estado (UF).';
     } else if (p.includes('taxa') || p.includes('cotação') || p.includes('dolar') || p.includes('dólar')) {
@@ -670,6 +816,8 @@
 
   carregarVitrine();
   atualizarPainelUsuario();
+  renderizarCarrinho();
+  sincronizarCarrinhoNoFormulario();
 </script>
 
 </body>
