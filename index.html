@@ -355,7 +355,9 @@
     <input type="text" id="chat-input" placeholder="Digite sua dúvida..." onkeypress="if(event.key==='Enter') enviarChat()" />
     <button id="chat-send" onclick="enviarChat()">Enviar</button>
   </div>
-</div><script>
+</div>
+
+<script>
   const SUPABASE_URL = 'https://rfncaooglcqolgiibtet.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_k9JdPQ7jYZXt_wdXCdbAMA_otC7G2gA';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -368,7 +370,6 @@
     try {
       const resp = await fetch('catalogo.json');
       catalogoProdutos = await resp.json();
-
       const sel = document.getElementById('filtro-categoria');
       const categorias = [...new Set(catalogoProdutos.map(p => p.category))];
       categorias.forEach(cat => {
@@ -377,7 +378,6 @@
         opt.textContent = cat;
         sel.appendChild(opt);
       });
-
       renderizarVitrine(catalogoProdutos);
     } catch (err) {
       document.getElementById('grid-produtos').innerHTML =
@@ -568,6 +568,33 @@
       mostrarMsg('ped-msg', 'Erro ao enviar pedido: ' + error.message, false);
       return;
     }
+
+    try {
+      await fetch('https://formsubmit.co/ajax/expressoq10@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `Novo Pedido Busca Busca PY — ${pedidoId}`,
+          _template: 'table',
+          Pedido: pedidoId,
+          Codigo_Seguranca: codigo4,
+          Produto: novoPedido.produto,
+          Loja: novoPedido.loja,
+          Valor_USD: `US$ ${usd.toFixed(2)}`,
+          Estimativa_BRL: `R$ ${brl.toFixed(2)}`,
+          Recebedor: novoPedido.recebedor,
+          Email_Cliente: novoPedido.cliente_email,
+          WhatsApp: novoPedido.whatsapp,
+          Destino: `${novoPedido.cidade} / ${novoPedido.uf}`
+        })
+      });
+    } catch (mailErr) {
+      console.warn('Aviso ao enviar cópia por e-mail:', mailErr);
+    }
+
     mostrarMsg('ped-msg', `Pedido ${pedidoId} registrado! Código de segurança: ${codigo4}.`, true);
     document.getElementById('ped-produto').value = '';
     document.getElementById('ped-usd').value = '';
