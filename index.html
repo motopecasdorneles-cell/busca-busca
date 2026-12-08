@@ -183,29 +183,53 @@
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Chatbot Inteligente Local */
-    #chat-toggle {
-      position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; border: none;
-      border-radius: 999px; padding: 13px 18px; font-weight: 700; cursor: pointer; z-index: 999;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.22); display: flex; align-items: center; gap: 8px;
+    /* Chatbot com Mascote Tico PY */
+    @keyframes mascoteFlutuar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
+    #chat-toggle {
+      position: fixed; bottom: 18px; right: 18px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 6px 16px 6px 8px;
+      font-weight: 700; cursor: pointer; z-index: 999; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      display: flex; align-items: center; gap: 10px; animation: mascoteFlutuar 3s ease-in-out infinite;
+    }
+    #chat-toggle:hover { transform: scale(1.03); }
+    .mascote-avatar-btn {
+      width: 42px; height: 42px; border-radius: 50%; background: #fff; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    }
+    .chat-toggle-text { text-align: left; line-height: 1.2; }
+    .chat-toggle-text strong { display: block; font-size: 0.88rem; }
+    .chat-toggle-text small { display: block; font-size: 0.72rem; color: #fde68a; font-weight: 600; }
+
     #chat-box {
-      position: fixed; bottom: 76px; right: 20px; width: 365px; max-width: calc(100vw - 32px);
-      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      position: fixed; bottom: 82px; right: 18px; width: 375px; max-width: calc(100vw - 32px);
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
       display: none; flex-direction: column; overflow: hidden; z-index: 999;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.22);
     }
     #chat-header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      color: #fff; padding: 12px 14px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
     }
-    #chat-header small { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.9; }
+    .chat-header-info { display: flex; align-items: center; gap: 10px; }
+    .mascote-avatar-header {
+      width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    #chat-header small { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.92; }
     #chat-messages {
-      height: 290px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px; background: #f8fafc;
+      height: 295px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc;
     }
-    .msg { padding: 9px 12px; border-radius: 11px; font-size: 0.86rem; max-width: 88%; line-height: 1.45; }
-    .msg.bot { background: #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 3px; }
-    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+    .bot-row { display: flex; align-items: flex-end; gap: 7px; max-width: 92%; }
+    .mascote-mini {
+      width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1px solid var(--border);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .msg { padding: 9px 12px; border-radius: 12px; font-size: 0.86rem; line-height: 1.45; }
+    .msg.bot { background: #e2e8f0; color: #1e293b; border-bottom-left-radius: 3px; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; max-width: 85%; border-bottom-right-radius: 3px; }
     .chat-prod-item {
       background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-top: 6px;
     }
@@ -410,24 +434,27 @@
   </div>
 </div>
 
-<button id="chat-toggle" onclick="toggleChat()">💬 Atendimento & Produtos</button>
+<!-- Botão Flutuante com Mascote Tico PY -->
+<button id="chat-toggle" onclick="toggleChat()">
+  <div class="mascote-avatar-btn" id="mascote-btn-slot"></div>
+  <div class="chat-toggle-text">
+    <strong>Tico PY • Ajuda</strong>
+    <small>Busco preços e tiro dúvidas</small>
+  </div>
+</button>
+
 <div id="chat-box">
   <div id="chat-header">
-    <div>
-      <span>Assistente Busca Busca PY</span>
-      <small>Online • Catálogo, rastreio e dúvidas</small>
+    <div class="chat-header-info">
+      <div class="mascote-avatar-header" id="mascote-header-slot"></div>
+      <div>
+        <span>Tico PY — Guia de Compras</span>
+        <small>Online • Vitrine, Compras Paraguai e rastreio</small>
+      </div>
     </div>
     <span style="cursor:pointer;font-size:1.1rem;" onclick="toggleChat()">✕</span>
   </div>
-  <div id="chat-messages">
-    <div class="msg bot">
-      Olá! Sou o assistente do <strong>Busca Busca PY</strong>.<br/>
-      Você pode me pedir para:<br/>
-      • <strong>Buscar produtos</strong> (ex: <em>perfume</em>, <em>iPhone</em>, <em>Relógio</em>)<br/>
-      • <strong>Rastrear pedido</strong> (digite seu código <em>BBPY-...</em>)<br/>
-      • <strong>Calcular dólar</strong> (ex: <em>150 dólares</em>) ou tirar dúvidas de envio.
-    </div>
-  </div>
+  <div id="chat-messages"></div>
   <div id="chat-quick">
     <button class="quick-btn" onclick="perguntaRapida('Como funciona?')">Como funciona?</button>
     <button class="quick-btn" onclick="perguntaRapida('Prazo e frete')">Prazo e frete</button>
@@ -436,7 +463,7 @@
     <button class="quick-btn" onclick="perguntaRapida('Rastrear pedido')">Rastrear pedido</button>
   </div>
   <div id="chat-input-row">
-    <input type="text" id="chat-input" placeholder="Digite um produto, código BBPY ou dúvida..." onkeypress="if(event.key==='Enter') enviarChat()" />
+    <input type="text" id="chat-input" placeholder="Ex: iphone 17, perfume, BBPY-806248..." onkeypress="if(event.key==='Enter') enviarChat()" />
     <button id="chat-send" onclick="enviarChat()">Enviar</button>
   </div>
 </div>
@@ -450,10 +477,56 @@
   const WHATSAPP_ATENDIMENTO = '5545991573102';
   const COTACAO_DOLAR = 5.85;
 
+  /* SVG do Mascote Tico PY (Lobo-guará / Raposinha guia de compras com boné e headset) */
+  const MASCOTE_SVG = `
+    <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#ecfdf5"/>
+      <!-- Orelhas -->
+      <polygon points="22,42 16,14 40,28" fill="#ea580c"/>
+      <polygon points="24,38 20,20 35,29" fill="#fed7aa"/>
+      <polygon points="78,42 84,14 60,28" fill="#ea580c"/>
+      <polygon points="76,38 80,20 65,29" fill="#fed7aa"/>
+      <!-- Cabeça -->
+      <ellipse cx="50" cy="56" rx="31" ry="27" fill="#f97316"/>
+      <!-- Bochechas brancas -->
+      <path d="M22,58 Q35,55 50,64 Q65,55 78,58 Q74,80 50,82 Q26,80 22,58 Z" fill="#fff7ed"/>
+      <!-- Boné Busca Busca PY -->
+      <path d="M26,38 Q50,20 74,38 Z" fill="#0f766e"/>
+      <rect x="24" y="36" width="52" height="6" rx="3" fill="#f59e0b"/>
+      <circle cx="50" cy="30" r="4" fill="#f59e0b"/>
+      <!-- Olhos simpáticos -->
+      <circle cx="38" cy="52" r="4.5" fill="#1e293b"/>
+      <circle cx="39.5" cy="50.5" r="1.5" fill="#ffffff"/>
+      <circle cx="62" cy="52" r="4.5" fill="#1e293b"/>
+      <circle cx="63.5" cy="50.5" r="1.5" fill="#ffffff"/>
+      <!-- Focinho e sorriso -->
+      <ellipse cx="50" cy="62" rx="5" ry="3.5" fill="#1e293b"/>
+      <path d="M43,69 Q50,75 57,69" stroke="#1e293b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <!-- Headset de atendimento -->
+      <rect x="15" y="46" width="6" height="14" rx="3" fill="#0f172a"/>
+      <path d="M18,60 Q22,72 38,71" stroke="#0f172a" stroke-width="2.2" fill="none"/>
+      <circle cx="39" cy="71" r="2.5" fill="#f59e0b"/>
+    </svg>
+  `;
+
   let catalogoProdutos = [];
   let carrinho = JSON.parse(localStorage.getItem('bbpy_carrinho') || '[]');
   let clienteAtual = JSON.parse(localStorage.getItem('bbpy_cliente') || 'null');
   let ultimoResumoPedido = '';
+
+  function iniciarMascote() {
+    const btnSlot = document.getElementById('mascote-btn-slot');
+    const hdrSlot = document.getElementById('mascote-header-slot');
+    if (btnSlot) btnSlot.innerHTML = MASCOTE_SVG;
+    if (hdrSlot) hdrSlot.innerHTML = MASCOTE_SVG;
+    adicionarMsgChat(
+      'Olá! Eu sou o <strong>Tico PY</strong>, seu guia de compras no Paraguai!<br/>' +
+      'Pode me pedir:<br/>' +
+      '• <strong>Qualquer produto</strong> (ex: <em>iphone</em>, <em>perfume</em>, <em>JBL</em>) — busco na vitrine e no Compras Paraguai<br/>' +
+      '• <strong>Rastreio</strong> (digite <em>BBPY-...</em>) ou <strong>cotação do dólar</strong>.',
+      'bot'
+    );
+  }
 
   function salvarCarrinho() {
     localStorage.setItem('bbpy_carrinho', JSON.stringify(carrinho));
@@ -487,6 +560,16 @@
   function irParaCarrinho() {
     toggleChat();
     document.getElementById('secao-carrinho').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function preencherPedidoPorChat(termo) {
+    toggleChat();
+    const campoProduto = document.getElementById('ped-produto');
+    if (campoProduto) {
+      campoProduto.value = termo;
+      campoProduto.focus();
+    }
+    document.getElementById('secao-pedido').scrollIntoView({ behavior: 'smooth' });
   }
 
   function alterarQuantidade(sku, delta) {
@@ -852,7 +935,7 @@
     `).join('');
   }
 
-  /* ================= CHATBOT INTELIGENTE 100% LOCAL ================= */
+  /* ================= CHATBOT TICO PY (100% LOCAL + COMPRAS PARAGUAI) ================= */
   function toggleChat() {
     const box = document.getElementById('chat-box');
     box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
@@ -864,10 +947,17 @@
 
   function adicionarMsgChat(texto, tipo) {
     const msgs = document.getElementById('chat-messages');
-    const div = document.createElement('div');
-    div.className = 'msg ' + tipo;
-    div.innerHTML = texto;
-    msgs.appendChild(div);
+    if (tipo === 'user') {
+      const div = document.createElement('div');
+      div.className = 'msg user';
+      div.innerHTML = texto;
+      msgs.appendChild(div);
+    } else {
+      const row = document.createElement('div');
+      row.className = 'bot-row';
+      row.innerHTML = `<div class="mascote-mini">${MASCOTE_SVG}</div><div class="msg bot">${texto}</div>`;
+      msgs.appendChild(row);
+    }
     msgs.scrollTop = msgs.scrollHeight;
   }
 
@@ -894,10 +984,10 @@
     const matchCodigo = pergunta.toUpperCase().match(/BBPY-\d{4,8}/);
     if (matchCodigo) {
       const codPedido = matchCodigo[0];
-      adicionarMsgChat(`Consultando status do pedido <strong>${codPedido}</strong>...`, 'bot');
+      adicionarMsgChat(`Deixa comigo! Consultando o pedido <strong>${codPedido}</strong>...`, 'bot');
       const { data, error } = await db.from('pedidos').select('*').eq('id', codPedido).maybeSingle();
       if (error || !data) {
-        adicionarMsgChat(`Não encontrei o pedido <strong>${codPedido}</strong>. Confira o número ou fale com nossa equipe:<br/>${linkWhatsApp('Olá, gostaria de consultar o pedido ' + codPedido)}`, 'bot');
+        adicionarMsgChat(`Não encontrei o pedido <strong>${codPedido}</strong>. Confira o número ou chame nossa equipe:<br/>${linkWhatsApp('Olá, gostaria de consultar o pedido ' + codPedido)}`, 'bot');
       } else {
         adicionarMsgChat(
           `<strong>Pedido ${data.id}</strong><br/>` +
@@ -955,10 +1045,10 @@
       return;
     }
 
-    // 5. Dúvidas frequentes da operação
-    if (pNorm.includes('como funciona') || pNorm.includes('funciona') || pNorm.includes('comprar')) {
+    // 5. Dúvidas frequentes
+    if (pNorm.includes('como funciona') || pNorm.includes('funciona')) {
       adicionarMsgChat(
-        '1. Escolha os itens na vitrine (ou envie o modelo/link no formulário).<br/>' +
+        '1. Escolha os itens na vitrine ou pesquise no link do Compras Paraguai.<br/>' +
         '2. Compramos direto nas lojas oficiais de Ciudad del Este e conferimos cada unidade.<br/>' +
         '3. Enviamos para sua cidade no Brasil com código de segurança de 4 dígitos.',
         'bot'
@@ -973,84 +1063,3 @@
         'bot'
       );
       return;
-    }
-
-    if (pNorm.includes('pagamento') || pNorm.includes('pix') || pNorm.includes('cartao') || pNorm.includes('taxa') || pNorm.includes('cotacao') || pNorm.includes('dolar')) {
-      adicionarMsgChat(
-        `• Cotação de referência atual: <strong>R$ ${COTACAO_DOLAR.toFixed(2).replace('.', ',')}</strong>.<br/>` +
-        '• Aceitamos PIX e transferência após confirmação de estoque na loja.<br/>' +
-        '• Você também pode digitar um valor aqui (ex: <em>80 dólares</em>) para simular em reais.',
-        'bot'
-      );
-      return;
-    }
-
-    if (pNorm.includes('garantia') || pNorm.includes('original') || pNorm.includes('nota')) {
-      adicionarMsgChat(
-        'Trabalhamos apenas com lojas renomadas de Ciudad del Este (como Cellshop, Nissei, Mega Eletrônicos e Atacado Games), com conferência de lacre, serial e nota da loja.',
-        'bot'
-      );
-      return;
-    }
-
-    if (pNorm.includes('atendente') || pNorm.includes('humano') || pNorm.includes('whatsapp') || pNorm.includes('ajuda')) {
-      adicionarMsgChat(
-        `Nossa equipe atende diretamente pelo WhatsApp para cotações personalizadas e dúvidas:<br/>${linkWhatsApp()}`,
-        'bot'
-      );
-      return;
-    }
-
-    // 6. Busca inteligente de produtos no catálogo (ignorando stopwords)
-    const stopwords = ['tem', 'voce', 'voces', 'qual', 'quais', 'quanto', 'custa', 'valor', 'preco', 'quero', 'comprar', 'procurando', 'busco', 'de', 'da', 'do', 'um', 'uma', 'para', 'com', 'no', 'na', 'por', 'favor', 'oi', 'ola', 'bom', 'dia', 'boa', 'tarde', 'noite'];
-    const palavras = pNorm.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !stopwords.includes(w));
-
-    if (palavras.length > 0 && catalogoProdutos.length > 0) {
-      const encontrados = catalogoProdutos.filter(prod => {
-        const alvo = normalizarTexto(`${prod.name} ${prod.category} ${prod.store} ${prod.sku}`);
-        return palavras.every(pal => alvo.includes(pal));
-      });
-
-      const resultados = encontrados.length > 0
-        ? encontrados
-        : catalogoProdutos.filter(prod => {
-            const alvo = normalizarTexto(`${prod.name} ${prod.category} ${prod.store} ${prod.sku}`);
-            return palavras.some(pal => alvo.includes(pal));
-          });
-
-      if (resultados.length > 0) {
-        const top = resultados.slice(0, 4);
-        const cardsHtml = top.map(prod => {
-          const brl = (Number(prod.priceUsd) * COTACAO_DOLAR).toFixed(2).replace('.', ',');
-          return `
-            <div class="chat-prod-item">
-              <strong>${prod.name}</strong><br/>
-              <span style="font-size:0.78rem;color:#475569;">${prod.store} • SKU: ${prod.sku}</span><br/>
-              <strong>US$ ${Number(prod.priceUsd).toFixed(2)}</strong> <span style="font-size:0.78rem;">(R$ ${brl})</span><br/>
-              <button class="chat-prod-btn" onclick="adicionarAoCarrinho('${prod.sku}', true)">+ Adicionar ao carrinho</button>
-            </div>
-          `;
-        }).join('');
-        const extra = resultados.length > 4 ? `<div style="font-size:0.78rem;margin-top:5px;">Mostrando 4 de ${resultados.length} itens encontrados.</div>` : '';
-        adicionarMsgChat(`Encontrei estes produtos na vitrine:${cardsHtml}${extra}`, 'bot');
-        return;
-      }
-    }
-
-    // 7. Resposta padrão quando não encontra produto nem palavra-chave
-    adicionarMsgChat(
-      'Não encontrei esse item exato na vitrine, mas podemos cotar e comprar em qualquer loja de Ciudad del Este para você.<br/>' +
-      'Você pode preencher o formulário <strong>Solicitar Compra no Paraguai</strong> abaixo ou falar direto no WhatsApp:<br/>' +
-      linkWhatsApp(`Olá! Gostaria de cotar este produto no Paraguai: ${pergunta}`),
-      'bot'
-    );
-  }
-
-  carregarVitrine();
-  atualizarPainelUsuario();
-  renderizarCarrinho();
-  sincronizarCarrinhoNoFormulario();
-</script>
-
-</body>
-</html>
