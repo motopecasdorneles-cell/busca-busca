@@ -21,8 +21,8 @@
 
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
     header h1 { margin: 0; font-size: 1.45rem; letter-spacing: 0.4px; }
     header span { font-size: 0.85rem; opacity: 0.92; display: block; }
@@ -34,34 +34,86 @@
     .btn-header-cadastro {
       background: var(--accent); color: #1e293b; border: none;
       padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
-    .hero { max-width: 1080px; margin: 22px auto 0; padding: 0 16px; }
-    .hero-box {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
+
+    /* BANNER PRINCIPAL */
+    .banner-section { margin-top: 20px; }
+    .banner-card {
+      position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: #0f172a; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
     }
-    .hero-text h2 { margin: 0 0 6px; font-size: 1.3rem; color: var(--primary-dark); }
-    .hero-text p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 620px; line-height: 1.45; }
-    .hero-cta {
-      background: var(--primary); color: #fff; border: none; padding: 12px 20px; border-radius: 8px;
-      font-weight: 700; cursor: pointer; font-size: 0.95rem;
+    .banner-card img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    .banner-bar {
+      background: #0f172a; color: #fff; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .banner-bar p { margin: 0; font-size: 0.95rem; }
+    .banner-bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-banner-cad {
+      background: var(--accent); color: #1e293b; border: none; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-banner-ped {
+      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
     }
 
+    /* VITRINE DE PRODUTOS */
+    .vitrine-section { margin-top: 26px; }
+    .vitrine-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .vitrine-top h2 { margin: 0; color: var(--primary-dark); font-size: 1.25rem; }
+    .vitrine-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vitrine-filters input, .vitrine-filters select {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; background: #fff;
+    }
+    .grid-produtos {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+    }
+    .prod-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .prod-img-box {
+      height: 170px; display: flex; align-items: center; justify-content: center;
+      background: #fff; border-radius: 8px; margin-bottom: 10px; overflow: hidden;
+    }
+    .prod-img-box img { max-height: 160px; max-width: 100%; object-fit: contain; }
+    .prod-tag {
+      font-size: 0.72rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .prod-title { font-size: 0.92rem; font-weight: 600; color: var(--text); margin: 0 0 8px; line-height: 1.35; }
+    .prod-prices { margin-bottom: 10px; }
+    .prod-usd { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .prod-brl { font-size: 0.82rem; color: var(--muted); }
+    .btn-encomendar {
+      width: 100%; padding: 9px; background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
+    }
+    .btn-encomendar:hover { background: var(--primary-dark); }
+
+    /* FORMULÁRIO E PEDIDOS */
     .container {
-      max-width: 1080px; margin: 20px auto 40px; padding: 0 16px;
-      display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px;
+      margin: 28px auto 46px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px;
     }
     @media (max-width: 840px) { .container { grid-template-columns: 1fr; } }
-
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
     .card h2 {
       margin-top: 0; font-size: 1.15rem; color: var(--primary-dark);
       border-bottom: 1px solid var(--border); padding-bottom: 10px;
     }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
-    input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+    .card input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
     .row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
     .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin: 10px 0; }
     .checkbox-row input { width: auto; }
@@ -82,6 +134,7 @@
       background: #fef3c7; color: #92400e; text-transform: uppercase;
     }
 
+    /* MODAL CADASTRO / LOGIN */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
@@ -90,6 +143,7 @@
       background: #fff; border-radius: 14px; width: 100%; max-width: 440px; padding: 22px;
       position: relative; max-height: 92vh; overflow-y: auto;
     }
+    .modal-box input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
     .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.3rem; cursor: pointer; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; margin-top: 6px; }
     .tab-btn {
@@ -98,17 +152,20 @@
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* CHATBOT */
     #chat-toggle {
       position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #fff; border: none;
-      border-radius: 999px; padding: 14px 20px; font-weight: 700; cursor: pointer; z-index: 999;
+      border-radius: 999px; padding: 13px 18px; font-weight: 700; cursor: pointer; z-index: 999;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     #chat-box {
-      position: fixed; bottom: 78px; right: 20px; width: 340px; max-width: calc(100vw - 40px);
+      position: fixed; bottom: 76px; right: 20px; width: 330px; max-width: calc(100vw - 40px);
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
       display: none; flex-direction: column; overflow: hidden; z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
     }
     #chat-header { background: var(--primary-dark); color: #fff; padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; }
-    #chat-messages { height: 260px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; }
+    #chat-messages { height: 240px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #f8fafc; }
     .msg { padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; max-width: 85%; line-height: 1.4; }
     .msg.bot { background: #e2e8f0; color: #1e293b; align-self: flex-start; }
     .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
@@ -131,85 +188,108 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-box">
-    <div class="hero-text">
-      <h2>Compre nas melhores lojas do Paraguai sem sair de casa</h2>
-      <p>Informe o produto desejado, veja a estimativa na hora e envie sua solicitação. Se quiser acompanhar seus pedidos e salvar seu endereço, clique em <strong>Cadastre-se aqui</strong>.</p>
+<div class="wrap">
+  <!-- BANNER PRINCIPAL -->
+  <section class="banner-section">
+    <div class="banner-card">
+      <img src="banner-iphone.jpg" alt="Ofertas Busca Busca PY" onerror="this.style.display='none'" />
+      <div class="banner-bar">
+        <p><strong>Direto do Paraguai para sua casa:</strong> Escolha na vitrine abaixo ou peça qualquer produto das lojas de Ciudad del Este.</p>
+        <div class="banner-bar-actions">
+          <button class="btn-banner-cad" id="hero-cta-btn" onclick="abrirModal('cadastro')">Cadastre-se aqui</button>
+          <button class="btn-banner-ped" onclick="document.getElementById('secao-pedido').scrollIntoView({behavior:'smooth'})">Fazer Pedido Personalizado</button>
+        </div>
+      </div>
     </div>
-    <button class="hero-cta" id="hero-cta-btn" onclick="abrirModal('cadastro')">Cadastre-se aqui</button>
-  </div>
-</section>
+  </section>
 
-<div class="container">
-  <div class="card">
-    <h2>Solicitar Compra no Paraguai</h2>
-    <form id="form-pedido" onsubmit="criarPedido(event)">
-      <div class="form-group">
-        <label>Loja no Paraguai (opcional)</label>
-        <input type="text" id="ped-loja" placeholder="Ex: Cellshop, Mega Eletrônicos, Nissei..." />
+  <!-- VITRINE DE PRODUTOS DO CATALOGO.JSON -->
+  <section class="vitrine-section">
+    <div class="vitrine-top">
+      <h2>Vitrine em Destaque — Paraguai</h2>
+      <div class="vitrine-filters">
+        <input type="text" id="busca-produto" placeholder="Buscar perfume, marca, SKU..." oninput="filtrarVitrine()" />
+        <select id="filtro-categoria" onchange="filtrarVitrine()">
+          <option value="">Todas as categorias</option>
+        </select>
       </div>
-      <div class="form-group">
-        <label>Produto / Modelo / Link</label>
-        <input type="text" id="ped-produto" required placeholder="Ex: iPhone 16 Pro 256GB Titânio Natural" />
-      </div>
-      <div class="row">
-        <div class="form-group">
-          <label>Valor Estimado (USD $)</label>
-          <input type="number" step="0.01" id="ped-usd" oninput="calcularBRL()" required placeholder="Ex: 950.00" />
-        </div>
-        <div class="form-group">
-          <label>Estimativa (R$)</label>
-          <input type="text" id="ped-brl" readonly placeholder="R$ 0,00" style="background:#f1f5f9;" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Nome de quem vai receber</label>
-        <input type="text" id="ped-recebedor" required placeholder="Nome completo do recebedor" />
-      </div>
-      <div class="form-group">
-        <label>WhatsApp para acompanhamento</label>
-        <input type="text" id="ped-whatsapp" required placeholder="(11) 99999-9999" />
-      </div>
-      <div class="row">
-        <div class="form-group">
-          <label>Cidade de Entrega</label>
-          <input type="text" id="ped-cidade" required placeholder="Cidade" />
-        </div>
-        <div class="form-group">
-          <label>UF</label>
-          <input type="text" id="ped-uf" maxlength="2" required placeholder="UF" style="text-transform:uppercase;" />
-        </div>
-      </div>
-      <button type="submit" class="btn">Enviar Pedido</button>
-    </form>
-    <div id="ped-msg" class="status-msg"></div>
-  </div>
+    </div>
+    <div class="grid-produtos" id="grid-produtos">
+      <p style="color:var(--muted);">Carregando produtos da vitrine...</p>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>Como Funciona</h2>
-    <ul class="step-list">
-      <li><strong>1. Escolha o produto:</strong> Pesquise nas lojas de Ciudad del Este (Cellshop, Nissei, Mega Eletrônicos, Madrid Center) e preencha o pedido ao lado.</li>
-      <li><strong>2. Confirmação e compra:</strong> Nossa equipe confirma disponibilidade, valor final e realiza a compra com conferência.</li>
-      <li><strong>3. Envio ao Brasil:</strong> Despachamos com segurança para sua cidade e você acompanha tudo pelo WhatsApp ou na sua conta.</li>
-    </ul>
+  <!-- FORMULÁRIO DE PEDIDO + MEUS PEDIDOS -->
+  <div class="container" id="secao-pedido">
+    <div class="card">
+      <h2>Solicitar Compra no Paraguai</h2>
+      <form id="form-pedido" onsubmit="criarPedido(event)">
+        <div class="form-group">
+          <label>Loja no Paraguai (opcional)</label>
+          <input type="text" id="ped-loja" placeholder="Ex: Mega Eletrônicos, Cellshop, Nissei..." />
+        </div>
+        <div class="form-group">
+          <label>Produto / Modelo / SKU</label>
+          <input type="text" id="ped-produto" required placeholder="Selecione na vitrine ou digite o produto desejado" />
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label>Valor Estimado (USD $)</label>
+            <input type="number" step="0.01" id="ped-usd" oninput="calcularBRL()" required placeholder="Ex: 26.00" />
+          </div>
+          <div class="form-group">
+            <label>Estimativa (R$)</label>
+            <input type="text" id="ped-brl" readonly placeholder="R$ 0,00" style="background:#f1f5f9;" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nome de quem vai receber</label>
+          <input type="text" id="ped-recebedor" required placeholder="Nome completo do recebedor" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp para acompanhamento</label>
+          <input type="text" id="ped-whatsapp" required placeholder="(11) 99999-9999" />
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label>Cidade de Entrega</label>
+            <input type="text" id="ped-cidade" required placeholder="Cidade" />
+          </div>
+          <div class="form-group">
+            <label>UF</label>
+            <input type="text" id="ped-uf" maxlength="2" required placeholder="UF" style="text-transform:uppercase;" />
+          </div>
+        </div>
+        <button type="submit" class="btn">Enviar Pedido</button>
+      </form>
+      <div id="ped-msg" class="status-msg"></div>
+    </div>
 
-    <h2>Meus Pedidos</h2>
-    <div id="lista-pedidos">
-      <p style="color:var(--muted);font-size:0.9rem;">
-        Quer salvar seus dados e acompanhar o status dos seus pedidos?
-        <a href="javascript:void(0)" onclick="abrirModal('cadastro')" style="color:var(--primary);font-weight:700;">Cadastre-se aqui</a> ou
-        <a href="javascript:void(0)" onclick="abrirModal('login')" style="color:var(--primary);font-weight:700;">entre na sua conta</a>.
-      </p>
+    <div class="card">
+      <h2>Como Funciona</h2>
+      <ul class="step-list">
+        <li><strong>1. Escolha na vitrine ou peça por link:</strong> Clique em <em>Encomendar</em> em qualquer item acima ou informe o produto de outra loja do Paraguai.</li>
+        <li><strong>2. Compra e conferência:</strong> Confirmamos estoque, realizamos a compra em Ciudad del Este e conferimos o produto.</li>
+        <li><strong>3. Entrega no Brasil:</strong> Enviamos para sua cidade com código de acompanhamento.</li>
+      </ul>
+
+      <h2>Meus Pedidos</h2>
+      <div id="lista-pedidos">
+        <p style="color:var(--muted);font-size:0.9rem;">
+          Quer salvar seus dados e acompanhar seus pedidos?
+          <a href="javascript:void(0)" onclick="abrirModal('cadastro')" style="color:var(--primary);font-weight:700;">Cadastre-se aqui</a> ou
+          <a href="javascript:void(0)" onclick="abrirModal('login')" style="color:var(--primary);font-weight:700;">entre na sua conta</a>.
+        </p>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- MODAL DE CADASTRO E LOGIN -->
 <div class="modal-overlay" id="auth-modal" onclick="fecharModalFora(event)">
   <div class="modal-box">
     <button class="modal-close" onclick="fecharModal()">✕</button>
     <h2 style="margin:0 0 8px;color:var(--primary-dark);">Área do Cliente — Busca Busca PY</h2>
-
     <div class="tabs">
       <button class="tab-btn active" id="tab-cadastro" onclick="mudarAba('cadastro')">Cadastre-se aqui</button>
       <button class="tab-btn" id="tab-login" onclick="mudarAba('login')">Já tenho conta</button>
@@ -265,6 +345,7 @@
   </div>
 </div>
 
+<!-- CHATBOT -->
 <button id="chat-toggle" onclick="toggleChat()">💬 Ajuda / Cotação</button>
 <div id="chat-box">
   <div id="chat-header">
@@ -292,22 +373,92 @@
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const COTACAO_DOLAR = 5.85;
+  let catalogoProdutos = [];
   let clienteAtual = JSON.parse(localStorage.getItem('bbpy_cliente') || 'null');
 
+  // CARREGAR VITRINE DO CATALOGO.JSON
+  async function carregarVitrine() {
+    try {
+      const resp = await fetch('catalogo.json');
+      catalogoProdutos = await resp.json();
+
+      const sel = document.getElementById('filtro-categoria');
+      const categorias = [...new Set(catalogoProdutos.map(p => p.category))];
+      categorias.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        sel.appendChild(opt);
+      });
+
+      renderizarVitrine(catalogoProdutos);
+    } catch (err) {
+      document.getElementById('grid-produtos').innerHTML =
+        '<p style="color:#991b1b;">Não foi possível carregar o catalogo.json.</p>';
+    }
+  }
+
+  function renderizarVitrine(lista) {
+    const grid = document.getElementById('grid-produtos');
+    if (!lista || lista.length === 0) {
+      grid.innerHTML = '<p style="color:var(--muted);">Nenhum produto encontrado para este filtro.</p>';
+      return;
+    }
+    grid.innerHTML = lista.map((p, idx) => {
+      const img = (p.images && p.images[0]) ? p.images[0] : '';
+      const brl = (Number(p.priceUsd) * COTACAO_DOLAR).toFixed(2).replace('.', ',');
+      return `
+        <div class="prod-card">
+          <div>
+            <div class="prod-img-box"><img src="${img}" alt="${p.name}" loading="lazy" /></div>
+            <div class="prod-tag">${p.category} • ${p.store}</div>
+            <h3 class="prod-title">${p.name}</h3>
+          </div>
+          <div>
+            <div class="prod-prices">
+              <div class="prod-usd">US$ ${Number(p.priceUsd).toFixed(2)}</div>
+              <div class="prod-brl">Estimativa: R$ ${brl} • SKU: ${p.sku}</div>
+            </div>
+            <button class="btn-encomendar" onclick="selecionarProdutoVitrine('${p.sku}')">Encomendar este item</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filtrarVitrine() {
+    const termo = document.getElementById('busca-produto').value.toLowerCase().trim();
+    const cat = document.getElementById('filtro-categoria').value;
+    const filtrados = catalogoProdutos.filter(p => {
+      const bateCat = !cat || p.category === cat;
+      const bateTexto = !termo || p.name.toLowerCase().includes(termo) || p.sku.toLowerCase().includes(termo) || p.store.toLowerCase().includes(termo);
+      return bateCat && bateTexto;
+    });
+    renderizarVitrine(filtrados);
+  }
+
+  function selecionarProdutoVitrine(sku) {
+    const prod = catalogoProdutos.find(p => p.sku === sku);
+    if (!prod) return;
+    document.getElementById('ped-loja').value = prod.store || '';
+    document.getElementById('ped-produto').value = `${prod.name} (SKU: ${prod.sku})`;
+    document.getElementById('ped-usd').value = Number(prod.priceUsd).toFixed(2);
+    calcularBRL();
+    document.getElementById('secao-pedido').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // MODAL CADASTRO / LOGIN
   function abrirModal(aba = 'cadastro') {
     mudarAba(aba);
     document.getElementById('auth-modal').style.display = 'flex';
   }
-
   function fecharModal() {
     document.getElementById('auth-modal').style.display = 'none';
     document.getElementById('auth-msg').style.display = 'none';
   }
-
   function fecharModalFora(e) {
     if (e.target.id === 'auth-modal') fecharModal();
   }
-
   function mudarAba(aba) {
     document.getElementById('tab-cadastro').classList.toggle('active', aba === 'cadastro');
     document.getElementById('tab-login').classList.toggle('active', aba === 'login');
@@ -315,7 +466,6 @@
     document.getElementById('form-login').style.display = aba === 'login' ? 'block' : 'none';
     document.getElementById('auth-msg').style.display = 'none';
   }
-
   function mostrarMsg(id, texto, ok = true) {
     const el = document.getElementById(id);
     el.textContent = texto;
@@ -325,29 +475,26 @@
   function atualizarPainelUsuario() {
     const headerActions = document.getElementById('header-actions');
     const heroBtn = document.getElementById('hero-cta-btn');
-
     if (clienteAtual) {
       headerActions.innerHTML = `
         <span style="font-size:0.9rem;font-weight:600;">Olá, ${clienteAtual.nome.split(' ')[0]}</span>
         <button class="btn-header-login" onclick="sair()">Sair</button>
       `;
-      heroBtn.style.display = 'none';
-
+      if (heroBtn) heroBtn.style.display = 'none';
       document.getElementById('ped-recebedor').value = clienteAtual.nome || '';
       document.getElementById('ped-whatsapp').value = clienteAtual.whatsapp || '';
       document.getElementById('ped-cidade').value = clienteAtual.cidade || '';
       document.getElementById('ped-uf').value = clienteAtual.uf || '';
-
       carregarPedidos();
     } else {
       headerActions.innerHTML = `
         <button class="btn-header-login" onclick="abrirModal('login')">Entrar</button>
         <button class="btn-header-cadastro" onclick="abrirModal('cadastro')">Cadastre-se aqui</button>
       `;
-      heroBtn.style.display = 'inline-block';
+      if (heroBtn) heroBtn.style.display = 'inline-block';
       document.getElementById('lista-pedidos').innerHTML = `
         <p style="color:var(--muted);font-size:0.9rem;">
-          Quer salvar seus dados e acompanhar o status dos seus pedidos?
+          Quer salvar seus dados e acompanhar seus pedidos?
           <a href="javascript:void(0)" onclick="abrirModal('cadastro')" style="color:var(--primary);font-weight:700;">Cadastre-se aqui</a> ou
           <a href="javascript:void(0)" onclick="abrirModal('login')" style="color:var(--primary);font-weight:700;">entre na sua conta</a>.
         </p>
@@ -366,7 +513,6 @@
       uf: document.getElementById('cad-uf').value.trim().toUpperCase(),
       aceita_promocoes: document.getElementById('cad-promocoes').checked
     };
-
     const { data, error } = await db.from('clientes').insert([novoCliente]).select().single();
     if (error) {
       mostrarMsg('auth-msg', 'Erro ao cadastrar: ' + error.message, false);
@@ -375,24 +521,14 @@
     clienteAtual = data;
     localStorage.setItem('bbpy_cliente', JSON.stringify(clienteAtual));
     mostrarMsg('auth-msg', 'Conta criada com sucesso!', true);
-    setTimeout(() => {
-      fecharModal();
-      atualizarPainelUsuario();
-    }, 600);
+    setTimeout(() => { fecharModal(); atualizarPainelUsuario(); }, 600);
   }
 
   async function fazerLogin(e) {
     e.preventDefault();
     const email = document.getElementById('login-email').value.trim().toLowerCase();
     const senha = document.getElementById('login-senha').value;
-
-    const { data, error } = await db
-      .from('clientes')
-      .select('*')
-      .eq('email', email)
-      .eq('senha', senha)
-      .maybeSingle();
-
+    const { data, error } = await db.from('clientes').select('*').eq('email', email).eq('senha', senha).maybeSingle();
     if (error) {
       mostrarMsg('auth-msg', 'Erro ao consultar banco: ' + error.message, false);
       return;
@@ -404,138 +540,9 @@
     clienteAtual = data;
     localStorage.setItem('bbpy_cliente', JSON.stringify(clienteAtual));
     mostrarMsg('auth-msg', 'Login realizado com sucesso!', true);
-    setTimeout(() => {
-      fecharModal();
-      atualizarPainelUsuario();
-    }, 500);
+    setTimeout(() => { fecharModal(); atualizarPainelUsuario(); }, 500);
   }
 
   function sair() {
     clienteAtual = null;
-    localStorage.removeItem('bbpy_cliente');
-    atualizarPainelUsuario();
-  }
-
-  function calcularBRL() {
-    const usd = parseFloat(document.getElementById('ped-usd').value) || 0;
-    const brl = usd * COTACAO_DOLAR;
-    document.getElementById('ped-brl').value = brl > 0 ? 'R$ ' + brl.toFixed(2).replace('.', ',') : '';
-  }
-
-  async function criarPedido(e) {
-    e.preventDefault();
-    const usd = parseFloat(document.getElementById('ped-usd').value) || 0;
-    const brl = Number((usd * COTACAO_DOLAR).toFixed(2));
-    const codigo4 = Math.floor(1000 + Math.random() * 9000).toString();
-    const pedidoId = 'BBPY-' + Date.now().toString().slice(-6);
-
-    const novoPedido = {
-      id: pedidoId,
-      cliente_email: clienteAtual ? clienteAtual.email : 'visitante@buscabuscapy.com',
-      loja: document.getElementById('ped-loja').value.trim() || 'A definir',
-      produto: document.getElementById('ped-produto').value.trim(),
-      valor_usd: usd,
-      valor_brl: brl,
-      codigo_4_digitos: codigo4,
-      recebedor: document.getElementById('ped-recebedor').value.trim(),
-      whatsapp: document.getElementById('ped-whatsapp').value.trim(),
-      cidade: document.getElementById('ped-cidade').value.trim(),
-      uf: document.getElementById('ped-uf').value.trim().toUpperCase(),
-      status: 'pendente'
-    };
-
-    const { error } = await db.from('pedidos').insert([novoPedido]);
-    if (error) {
-      mostrarMsg('ped-msg', 'Erro ao enviar pedido: ' + error.message, false);
-      return;
-    }
-
-    mostrarMsg('ped-msg', `Pedido ${pedidoId} registrado! Código de segurança: ${codigo4}.`, true);
-    document.getElementById('ped-produto').value = '';
-    document.getElementById('ped-usd').value = '';
-    document.getElementById('ped-brl').value = '';
-    if (clienteAtual) carregarPedidos();
-  }
-
-  async function carregarPedidos() {
-    if (!clienteAtual) return;
-    const { data, error } = await db
-      .from('pedidos')
-      .select('*')
-      .eq('cliente_email', clienteAtual.email)
-      .order('criado_em', { ascending: false });
-
-    const container = document.getElementById('lista-pedidos');
-    if (error) {
-      container.innerHTML = `<p style="color:#991b1b;font-size:0.9rem;">Erro ao carregar pedidos: ${error.message}</p>`;
-      return;
-    }
-    if (!data || data.length === 0) {
-      container.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Nenhum pedido encontrado para esta conta.</p>';
-      return;
-    }
-
-    container.innerHTML = data.map(p => `
-      <div class="pedido-item">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>${p.id} — ${p.produto}</strong>
-          <span class="badge">${p.status}</span>
-        </div>
-        <div style="font-size:0.85rem;color:var(--muted);margin-top:4px;">
-          Loja: ${p.loja} • Valor: US$ ${p.valor_usd} (R$ ${p.valor_brl})<br/>
-          Entrega: ${p.cidade}/${p.uf} • Código retirada: <strong>${p.codigo_4_digitos}</strong>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function toggleChat() {
-    const box = document.getElementById('chat-box');
-    box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
-  }
-
-  function adicionarMsgChat(texto, tipo) {
-    const msgs = document.getElementById('chat-messages');
-    const div = document.createElement('div');
-    div.className = 'msg ' + tipo;
-    div.innerHTML = texto;
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  function perguntaRapida(texto) {
-    document.getElementById('chat-input').value = texto;
-    enviarChat();
-  }
-
-  function enviarChat() {
-    const input = document.getElementById('chat-input');
-    const pergunta = input.value.trim();
-    if (!pergunta) return;
-
-    adicionarMsgChat(pergunta, 'user');
-    input.value = '';
-
-    const p = pergunta.toLowerCase();
-    let resposta = 'Posso ajudar com cotações de produtos no Paraguai, prazos de envio para o Brasil ou status do seu pedido. Preencha o formulário ao lado ou informe o produto desejado!';
-
-    if (p.includes('funciona') || p.includes('como')) {
-      resposta = 'Você escolhe o produto nas lojas do Paraguai (Cellshop, Nissei, Mega Eletrônicos, etc.), envia o pedido aqui no site e nossa equipe realiza a compra, conferência e envio seguro até a sua cidade no Brasil.';
-    } else if (p.includes('prazo') || p.includes('entrega') || p.includes('demora')) {
-      resposta = 'Após a compra no Paraguai e postagem no Brasil, o prazo médio varia de 2 a 7 dias úteis dependendo do seu estado (UF).';
-    } else if (p.includes('taxa') || p.includes('cotação') || p.includes('dolar') || p.includes('dólar') || p.includes('valor')) {
-      resposta = `A cotação de referência atual no simulador é <strong>R$ ${COTACAO_DOLAR.toFixed(2).replace('.', ',')}</strong> por dólar. Digite o valor em USD no formulário ao lado para ver a estimativa na hora.`;
-    } else if (p.includes('rastrear') || p.includes('pedido') || p.includes('status')) {
-      resposta = clienteAtual
-        ? 'Seus pedidos aparecem na seção <strong>Meus Pedidos</strong> com o status atualizado e o código de 4 dígitos.'
-        : 'Clique em <strong>Entrar</strong> ou <strong>Cadastre-se aqui</strong> no topo da página para acompanhar o status e o código de segurança de todos os seus pedidos.';
-    }
-
-    setTimeout(() => adicionarMsgChat(resposta, 'bot'), 300);
-  }
-
-  atualizarPainelUsuario();
-</script>
-
-</body>
-</html>
+    localStorage.remove
